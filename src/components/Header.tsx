@@ -9,7 +9,7 @@ import { m as motion, AnimatePresence } from 'framer-motion';
 
 const fallbackNavLinks = [
   { name: 'Home', href: '/' },
-  { name: 'B.Tech Credit Transfer', href: '/b-tech-credit-transfer' },
+  { name: 'B.Tech Credit Transfer', href: '/b-tech-credit-transfer-in-kerala' },
   { name: 'Programmes', href: '/programs' },
   { name: 'Universities', href: '/universities' },
   { name: 'About', href: '/about-us' },

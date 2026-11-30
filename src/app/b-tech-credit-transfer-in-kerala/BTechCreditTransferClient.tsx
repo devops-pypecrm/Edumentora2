@@ -125,7 +125,7 @@ export default function BTechCreditTransferClient({ faqs }: { faqs: Faq[] }) {
               <div className="relative w-full h-[400px] md:h-[460px] rounded-[2.5rem] overflow-hidden shadow-[0_20px_45px_-20px_rgba(0,33,71,0.25)] border border-gray-100 z-10 bg-white">
                 <Image
                   src="/image-008.png"
-                  alt="B.Tech credit transfer graduate"
+                  alt="b tech university credit transfer in Kerala"
                   fill
                   className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
                   sizes="(max-width: 768px) 100vw, 50vw"
@@ -168,7 +168,7 @@ export default function BTechCreditTransferClient({ faqs }: { faqs: Faq[] }) {
                     <GraduationCap className="w-5 h-5 text-[#002147]" />
                   </div>
                   <p className="text-stone-600 leading-relaxed font-medium">
-                    At Edumentora, our B.Tech Credit Transfer Program is designed to help engineering students who have discontinued their studies due to academic, personal, or financial challenges. This program allows you to transfer your previously earned credits to our partner universities and continue your B.Tech degree without starting over.
+                    At Edumentora, our B.Tech University Transfer Program is designed to help engineering students who have discontinued their studies due to academic, personal, or financial challenges. This program allows you to transfer your previously earned credits to our partner universities and continue your B.Tech degree without starting over.
                   </p>
                 </div>
                 <div className="flex gap-4">
@@ -221,10 +221,12 @@ export default function BTechCreditTransferClient({ faqs }: { faqs: Faq[] }) {
                 Credit Transfer?
               </h2>
               <p className="text-[#F9010D] font-bold text-sm uppercase tracking-widest mb-3">
-                Academic Credit Transfer
+                <Link href="/b-tech-credit-transfer-in-kerala" className="hover:underline underline-offset-4">
+                  Academic Credit Transfer
+                </Link>
               </p>
               <p className="text-stone-600 text-lg leading-relaxed">
-                Academic credit transfer enables students to move from one institution to another, carrying forward the credits earned in courses they&rsquo;ve already completed — so they don&rsquo;t need to repeat those subjects. The process involves evaluating the curriculum, grades, and relevance of your previous coursework to confirm equivalency and eligibility for transfer to your new university.
+                B.Tech credit transfer in Kerala enables students to move from one institution to another, carrying forward the credits earned in courses they&rsquo;ve already completed — so they don&rsquo;t need to repeat those subjects. The process involves evaluating the curriculum, grades, and relevance of your previous coursework to confirm equivalency and eligibility for transfer to your new university.
               </p>
             </motion.div>
 
@@ -236,7 +238,7 @@ export default function BTechCreditTransferClient({ faqs }: { faqs: Faq[] }) {
               transition={{ duration: 0.7, ease: 'easeOut' }}
             >
               <h3 className="text-2xl md:text-3xl font-extrabold text-[#002147] mb-8">
-                Benefits of B.Tech Credit Transfer
+                Benefits of B.Tech University Credit Transfer
               </h3>
               <div className="space-y-7">
                 {btechBenefits.map((item, i) => (
@@ -463,7 +465,7 @@ export default function BTechCreditTransferClient({ faqs }: { faqs: Faq[] }) {
                     Transfer your Diploma credits to leading universities to fast-track your educational progression effortlessly.
                   </p>
 
-                  <Link href="/diploma-credit-transfer" className="inline-flex items-center text-[#002147] font-bold text-lg group/link mt-auto w-max rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#002147] focus-visible:ring-offset-2">
+                  <Link href="/diploma-credit-transfer-in-kerala" className="inline-flex items-center text-[#002147] font-bold text-lg group/link mt-auto w-max rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#002147] focus-visible:ring-offset-2">
                     Know More
                     <span className="ml-2 w-10 h-10 rounded-full bg-white flex items-center justify-center group-hover/link:bg-[#002147] group-hover/link:text-white transition-all duration-300">
                       <ArrowRight className="w-5 h-5 transform group-hover/link:-rotate-45 transition-transform duration-300" />

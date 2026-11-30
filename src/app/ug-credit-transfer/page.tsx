@@ -49,7 +49,7 @@ export default function UGCreditTransferPage() {
             </h3>
             <p className="text-base leading-relaxed text-justify">
               Students consider changing universities midway through an undergraduate program for a range of reasons — a change in academic circumstances, relocation, financial or personal circumstances, or a need to continue their education after an interruption. In many of these situations, previously completed academic work may need to be reviewed before it can be recognized at the new institution. This kind of academic evaluation typically looks at the subjects already completed, the credits earned, and how closely they match the receiving university&apos;s own program requirements. Because this process can vary between institutions, outcomes such as which semester you continue from, or how many of your credits are recognized, depend on an individual evaluation rather than a fixed rule. If your undergraduate program is specifically engineering, our dedicated{' '}
-              <Link href="/b-tech-credit-transfer" className="text-[#F9010D] font-semibold underline decoration-[#F9010D] underline-offset-2 hover:text-[#F9010D]">
+              <Link href="/b-tech-credit-transfer-in-kerala" className="text-[#F9010D] font-semibold underline decoration-[#F9010D] underline-offset-2 hover:text-[#F9010D]">
                 B.Tech credit transfer
               </Link>
               {' '}page covers program-specific eligibility and evaluation details.

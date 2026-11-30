@@ -9,9 +9,9 @@ import EnquiryForm from '@/components/EnquiryForm';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata = pageMetadata({
-  title: 'Diploma Credit Transfer',
-  description: 'Transfer your diploma credits to a new institution and continue your studies without starting over — keep your progress moving.',
-  path: '/diploma-credit-transfer',
+  title: 'Diploma Credit Transfer in kerala',
+  description: 'Explore diploma credit transfer in Kerala to move to a new institution, transfer your earned credits, and continue your studies without starting over.',
+  path: '/diploma-credit-transfer-in-kerala',
 });
 
 export default function DiplomaCreditTransferPage() {
@@ -19,7 +19,7 @@ export default function DiplomaCreditTransferPage() {
     <main className="min-h-screen bg-white font-[Poppins]">
       <Header />
 
-      <PageBanner title="Diploma Credit Transfer" />
+      <PageBanner title="Diploma Credit Transfer in Kerala" />
 
       <div className="max-w-7xl mx-auto px-4 md:px-8 pb-12 grid lg:grid-cols-12 gap-10 lg:gap-16">
         <div className="lg:col-span-7 space-y-6 text-[#3b3226]">
@@ -49,7 +49,7 @@ export default function DiplomaCreditTransferPage() {
                 Credit Transfer vs Lateral Entry: What&apos;s the Difference?
               </Link>
               {' '}Diploma holders specifically considering a move into engineering can also see our{' '}
-              <Link href="/b-tech-credit-transfer" className="text-[#F9010D] font-semibold underline decoration-[#F9010D] underline-offset-2 hover:text-[#F9010D]">
+              <Link href="/b-tech-credit-transfer-in-kerala" className="text-[#F9010D] font-semibold underline decoration-[#F9010D] underline-offset-2 hover:text-[#F9010D]">
                 B.Tech credit transfer
               </Link>
               {' '}program.
@@ -65,7 +65,7 @@ export default function DiplomaCreditTransferPage() {
           <div className="relative w-full h-full min-h-[350px] rounded-2xl overflow-hidden shadow-sm border border-gray-200">
             <Image
               src="/diploma_credit_transfer.png"
-              alt="Diploma credit transfer Kerala"
+              alt="Diploma credit transfer in Kerala"
               fill
               className="object-cover object-top"
               sizes="(max-width: 768px) 100vw, 400px"

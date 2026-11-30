@@ -4,8 +4,8 @@ import BTechCreditTransferClient from './BTechCreditTransferClient';
 
 export const metadata = pageMetadata({
   title: 'B.Tech Credit Transfer in Kerala',
-  description: "Don't let an incomplete B.Tech stop you from achieving your dreams — with Edumentora's B.Tech Credit Transfer Program, you can resume your studies, complete your degree, and build a successful future.",
-  path: '/b-tech-credit-transfer',
+  description: 'Complete your degree with Edumentora’s b tech credit transfer in kerala and b tech university transfer program. Resume studies and achieve your dreams!',
+  path: '/b-tech-credit-transfer-in-kerala',
 });
 
 export default async function BTechCreditTransferPage() {

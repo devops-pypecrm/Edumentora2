@@ -81,7 +81,7 @@ export default function BTechCreditTransferPage() {
           B.Tech Discontinued After 2 or 3 Years? Know Your Options.
         </Link>
         <Link
-          href="/b-tech-credit-transfer"
+          href="/b-tech-credit-transfer-in-kerala"
           className="block w-full text-gray-700 hover:text-blue-600 hover:underline text-sm md:text-base transition-colors font-medium"
         >
           Eligibility and Benefits of B.Tech Credit Transfer
@@ -135,7 +135,7 @@ export default function BTechCreditTransferPage() {
             B.Tech Discontinued After 2 or 3 Years? Know Your Options.
           </Link>
           <Link
-            href="/b-tech-credit-transfer"
+            href="/b-tech-credit-transfer-in-kerala"
             className="block w-full text-gray-700 hover:text-blue-600 hover:underline text-sm md:text-base transition-colors font-medium"
           >
             Eligibility and Benefits of B.Tech Credit Transfer

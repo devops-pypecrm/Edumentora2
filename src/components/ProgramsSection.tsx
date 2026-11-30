@@ -11,7 +11,7 @@ const programs = [
     Icon: BriefcaseBusiness,
     title: 'Credit Transfer Program',
     desc: 'Transfer your past credits to complete your degree faster with Edumentora.',
-    href: '/b-tech-credit-transfer',
+    href: '/b-tech-credit-transfer-in-kerala',
   },
   {
     Icon: GraduationCap,

@@ -16,7 +16,7 @@ function revalidateFor(type: FaqType) {
     return;
   }
   revalidatePath(type === 'ABOUT' ? '/admin/faq/about' : '/admin/faq/btech');
-  revalidatePath(type === 'ABOUT' ? '/about-us' : '/b-tech-credit-transfer');
+  revalidatePath(type === 'ABOUT' ? '/about-us' : '/b-tech-credit-transfer-in-kerala');
 }
 
 export async function createFaq(type: FaqType, formData: FormData) {

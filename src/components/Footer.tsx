@@ -38,16 +38,16 @@ export default function Footer() {
   const quickLinks = [
     { name: "Home", href: "/" },
     { name: "About Us", href: "/about-us" },
-    { name: "Credit Transfer", href: "/b-tech-credit-transfer#know-more" },
+    { name: "Credit Transfer", href: "/b-tech-credit-transfer-in-kerala#know-more" },
     { name: "Universities", href: "/universities" },
     { name: "Contact Us", href: "/contact" }
   ];
 
   const creditTransferLinks = [
-    { name: "B.Tech Credit Transfer", href: "/b-tech-credit-transfer" },
+    { name: "B.Tech Credit Transfer", href: "/b-tech-credit-transfer-in-kerala" },
     { name: "PG Credit Transfer", href: "/pg-credit-transfer" },
     { name: "UG Credit Transfer", href: "/ug-credit-transfer" },
-    { name: "Diploma Credit Transfer", href: "/diploma-credit-transfer" }
+    { name: "Diploma Credit Transfer", href: "/diploma-credit-transfer-in-kerala" }
   ];
 
   const socialLinks = [

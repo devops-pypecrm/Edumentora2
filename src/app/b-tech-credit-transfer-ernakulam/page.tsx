@@ -49,7 +49,7 @@ const FAQS = [
 
 const breadcrumbLd = breadcrumbJsonLd([
   { name: 'Home', path: '/' },
-  { name: 'B.Tech Credit Transfer', path: '/b-tech-credit-transfer' },
+  { name: 'B.Tech Credit Transfer', path: '/b-tech-credit-transfer-in-kerala' },
   { name: 'B.Tech Credit Transfer in Ernakulam', path: '/b-tech-credit-transfer-ernakulam' },
 ]);
 
@@ -87,7 +87,7 @@ export default function Page() {
             <h2 className="text-2xl font-bold text-[#002147] mb-3">What Is B.Tech Credit Transfer?</h2>
             <p className="text-base leading-relaxed text-justify">
               B.Tech credit transfer is a process that allows an engineering student to move the academic credits they have already earned at one institution toward a B.Tech program at a different, recognized university. Rather than starting over, completed semesters and subjects are evaluated by the receiving university and, where they match, counted toward the new degree. For students in Ernakulam considering a{' '}
-              <Link href="/b-tech-credit-transfer" className="text-[#F9010D] font-semibold hover:underline">
+              <Link href="/b-tech-credit-transfer-in-kerala" className="text-[#F9010D] font-semibold hover:underline">
                 B.Tech credit transfer
               </Link>
               , this is the starting point: understanding what can realistically be carried forward before applying.

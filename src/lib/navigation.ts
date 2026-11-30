@@ -12,7 +12,7 @@ export type NavigationItemData = {
 
 export const NAV_OPTIONS = [
   { name: 'Home', href: '/' },
-  { name: 'B.Tech Credit Transfer', href: '/b-tech-credit-transfer' },
+  { name: 'B.Tech Credit Transfer', href: '/b-tech-credit-transfer-in-kerala' },
   { name: 'Programmes', href: '/programs' },
   { name: 'Universities', href: '/universities' },
   { name: 'About', href: '/about-us' },
@@ -22,13 +22,13 @@ export const NAV_OPTIONS = [
   { name: 'Blog', href: '/blog' },
   { name: 'UG Credit Transfer', href: '/ug-credit-transfer' },
   { name: 'PG Credit Transfer', href: '/pg-credit-transfer' },
-  { name: 'Diploma Credit Transfer', href: '/diploma-credit-transfer' },
+  { name: 'Diploma Credit Transfer', href: '/diploma-credit-transfer-in-kerala' },
   { name: 'Apprenticeship Learning Program', href: '/apprenticeship-learning-program' },
 ];
 
 export const defaultNavigationData: NavigationItemData[] = [
   { id: 'home', name: 'Home', href: '/', visibility: true, kind: 'nav', parentId: null, order: 0 },
-  { id: 'b-tech-credit-transfer', name: 'B.Tech Credit Transfer', href: '/b-tech-credit-transfer', visibility: true, kind: 'nav', parentId: null, order: 1 },
+  { id: 'b-tech-credit-transfer', name: 'B.Tech Credit Transfer', href: '/b-tech-credit-transfer-in-kerala', visibility: true, kind: 'nav', parentId: null, order: 1 },
   { id: 'programmes', name: 'Programmes', href: '/programs', visibility: true, kind: 'nav', parentId: null, order: 2 },
   { id: 'universities', name: 'Universities', href: '/universities', visibility: true, kind: 'nav', parentId: null, order: 3 },
   { id: 'about', name: 'About', href: '/about-us', visibility: true, kind: 'nav', parentId: null, order: 4 },
