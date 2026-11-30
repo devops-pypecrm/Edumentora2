@@ -413,7 +413,7 @@ export default function Hero({
               <span className="font-bold text-[#002147] text-sm">Academic Credit Transfer Guidance</span>
             </motion.div>
 
-            <h1
+            <div
               className="text-[2rem] min-[380px]:text-[2.25rem] sm:text-5xl xl:text-6xl font-extrabold leading-[1.08] tracking-tight mt-8 md:mt-3 mb-4 min-h-[118px] sm:min-h-[160px] md:h-[200px] xl:h-[220px] flex flex-col justify-end drop-shadow-sm md:drop-shadow-none"
               style={{ color: mainHeadingColor }}
             >
@@ -433,7 +433,7 @@ export default function Hero({
                   loopSegments={loopSegments}
                 />
               </div>
-            </h1>
+            </div>
 
             <motion.p
               {...riseIn(0.12)}
@@ -461,7 +461,7 @@ export default function Hero({
                     Find Your University
                   </button>
                 </a>
-                <Link href="/contact" className="w-full sm:flex-1 md:flex-none min-w-0">
+                <Link href="/contact#contact-form" className="w-full sm:flex-1 md:flex-none min-w-0">
                   <button className="w-full whitespace-nowrap bg-[#F9010D] text-white font-bold px-3 py-3 text-[11px] md:px-7 md:py-3 md:text-base rounded-full transition-all duration-300">
                     Book a Free Consultation
                   </button>

@@ -79,6 +79,17 @@ export default function WhyChooseUsSection() {
             Why We are the <br className="hidden md:block" />
             <span className="text-[#F9010D]">Right Choice</span>
           </motion.h2>
+
+          <motion.p
+            initial={{ opacity: 0, y: 15 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+            className="mt-4 text-sm md:text-base leading-relaxed text-gray-600"
+          >
+            Discover why students recognize us as the best credit transfer institute in Kerala—our dedicated team
+            provides tailored guidance, helping you navigate credit mapping and university admission with clarity.
+          </motion.p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">

@@ -1,45 +1,23 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
-import { m as motion, AnimatePresence, useInView, animate } from 'framer-motion';
+import { useEffect, useState } from 'react';
+import { m as motion, AnimatePresence } from 'framer-motion';
 import Link from 'next/link';
-import { Award, Briefcase } from 'lucide-react';
 
 type StatUniversity = { id: string; name: string; logo: string };
 
-function AnimatedCounter({ from = 0, to, duration = 2, suffix = '' }: { from?: number, to: number, duration?: number, suffix?: string }) {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true });
-  // Starts at the real, final value (not `from`) so the number is correct in
-  // the server-rendered HTML before any JS runs — the count-up is then a
-  // purely cosmetic flourish layered on top once the element scrolls into view.
-  const [value, setValue] = useState(to);
-
-  useEffect(() => {
-    if (isInView) {
-      setValue(from);
-      const controls = animate(from, to, {
-        duration,
-        ease: "easeOut",
-        onUpdate(val) {
-          setValue(Math.round(val));
-        }
-      });
-      return () => controls.stop();
-    }
-  }, [isInView, from, to, duration]);
-
-  return <span ref={ref}>{value}{suffix}</span>;
-}
-
 export default function StatsSection({ universities = [] }: { universities?: StatUniversity[] }) {
-  const slots = Math.min(4, universities.length) || 4;
+  // Six logo blocks (the stat blocks were removed). Round robin: with more
+  // universities than blocks a full new set rotates in; otherwise every block
+  // moves on to the next university.
+  const slots = Math.min(6, universities.length) || 6;
   const [offset, setOffset] = useState(0);
 
   useEffect(() => {
-    if (universities.length <= slots) return;
+    if (universities.length <= 1) return;
+    const step = universities.length > slots ? slots : 1;
     const timer = setInterval(() => {
-      setOffset((prev) => (prev + slots) % universities.length);
+      setOffset((prev) => (prev + step) % universities.length);
     }, 4000);
     return () => clearInterval(timer);
   }, [universities.length, slots]);
@@ -121,38 +99,16 @@ export default function StatsSection({ universities = [] }: { universities?: Sta
         {/* Content Row */}
         <div className="relative z-10 flex flex-col xl:flex-row items-center justify-between gap-[32px] w-full max-w-[1200px] mx-auto">
           
-          {/* Left Stat */}
-          <motion.div 
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-            className="w-full sm:w-[240px] shrink-0 drop-shadow-[0_15px_25px_rgba(0,0,0,0.05)] hover:drop-shadow-[0_20px_35px_rgba(0,0,0,0.1)] hover:scale-105 transition-all duration-300 z-10"
-          >
-            <div className="bg-white p-6 pb-8 flex flex-col items-center text-center relative w-full h-full"
-                 style={{ clipPath: 'polygon(50% 0%, 100% 12%, 100% 88%, 50% 100%, 0% 88%, 0% 12%)', minHeight: '260px' }}>
-              <div className="w-12 h-12 rounded-full border-2 border-[#F9010D] text-[#F9010D] flex items-center justify-center mb-4 mt-2">
-                <Briefcase size={24} strokeWidth={1.5} />
-              </div>
-              <h4 className="text-[48px] md:text-[56px] font-bold font-[Playfair_Display] text-[#002147] leading-none mb-3">
-                <AnimatedCounter to={16} suffix="+" />
-              </h4>
-              <p className="text-[15px] md:text-[16px] text-[#002147] font-[Poppins] leading-[1.4]">
-                Years of Expertise<br/>in Industry
-              </p>
-            </div>
-          </motion.div>
-
           {/* Universities Container */}
           <div className="flex flex-wrap xl:flex-nowrap justify-center gap-[32px] flex-1">
             {/* Alternate vertical offsets for a sine wave feel on large screens */}
             {(() => {
-              const offsets = ['xl:-translate-y-8', 'xl:translate-y-4', 'xl:-translate-y-4', 'xl:translate-y-8'];
+              const offsets = ['xl:translate-y-0', 'xl:-translate-y-8', 'xl:translate-y-4', 'xl:-translate-y-4', 'xl:translate-y-8', 'xl:translate-y-0'];
               return (
                 <AnimatePresence mode="popLayout">
                   {visibleLogos.map((logo, i) => (
                     <motion.div
-                      key={logo.id}
+                      key={`${i}-${logo.id}`}
                       initial={{ opacity: 0, scale: 0.9 }}
                       animate={{ opacity: 1, scale: 1 }}
                       exit={{ opacity: 0, scale: 0.9 }}
@@ -179,27 +135,6 @@ export default function StatsSection({ universities = [] }: { universities?: Sta
             })()}
           </div>
 
-          {/* Right Stat */}
-          <motion.div 
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            viewport={{ once: true }}
-            className="w-full sm:w-[240px] shrink-0 drop-shadow-[0_15px_25px_rgba(0,0,0,0.05)] hover:drop-shadow-[0_20px_35px_rgba(0,0,0,0.1)] hover:scale-105 transition-all duration-300 z-10"
-          >
-            <div className="bg-white p-6 pb-8 flex flex-col items-center text-center relative w-full h-full"
-                 style={{ clipPath: 'polygon(50% 0%, 100% 12%, 100% 88%, 50% 100%, 0% 88%, 0% 12%)', minHeight: '260px' }}>
-              <div className="w-12 h-12 rounded-full border-2 border-[#F9010D] text-[#F9010D] flex items-center justify-center mb-4 mt-2">
-                <Award size={24} strokeWidth={1.5} />
-              </div>
-              <h4 className="text-[48px] md:text-[56px] font-bold font-[Playfair_Display] text-[#002147] leading-none mb-3">
-                <AnimatedCounter to={163} />
-              </h4>
-              <p className="text-[15px] md:text-[16px] text-[#002147] font-[Poppins] leading-[1.4]">
-                Awards and<br/>Recognition<br/>in Industry
-              </p>
-            </div>
-          </motion.div>
         </div>
       </div>
       </div>

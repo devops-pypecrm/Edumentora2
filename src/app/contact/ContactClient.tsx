@@ -192,7 +192,7 @@ export default function ContactClient({ contacts }: { contacts: Contact[] }) {
       {/* Contact Form Section */}
       <div className="bg-white py-16 lg:py-24 border-t border-gray-200">
         <div className="max-w-4xl mx-auto px-4 md:px-8">
-          <div className="bg-white rounded-3xl p-8 md:p-12 shadow-[0_8px_30px_rgb(0,0,0,0.08)] border border-gray-200">
+          <div id="contact-form" className="scroll-mt-24 bg-white rounded-3xl p-8 md:p-12 shadow-[0_8px_30px_rgb(0,0,0,0.08)] border border-gray-200">
             <div className="text-center mb-10">
               <h2 className="text-3xl md:text-4xl font-bold text-[#002147] mb-4">Start Your Journey with Edumentora</h2>
               <div className="w-24 h-1.5 bg-[#F9010D] rounded-full mx-auto mb-4"></div>

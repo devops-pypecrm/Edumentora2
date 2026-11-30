@@ -224,9 +224,9 @@ async function HomeContent() {
       <AchievementsSection />
       <MissionVisionSection />
       <TestimonialSection reviews={reviews} galleryImages={galleryImages} promoVideos={promoVideos} successVideos={successVideos} />
+      <SeoContentSection />
       <ContactSection />
       <HomeFaqSection faqs={homeFaqs} />
-      <SeoContentSection />
       <Footer />
       <FloatingWhatsApp />
     </main>
