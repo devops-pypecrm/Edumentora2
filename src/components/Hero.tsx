@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { m as motion, useReducedMotion, AnimatePresence } from 'framer-motion';
 import { ClipboardCheck, ShieldCheck, Bell } from 'lucide-react';
 import EligibilityForm from '@/components/EligibilityForm';
+import type { HeroSlideContent } from '@/lib/heroContent';
 
 export type TypewriterSegment = {
   text: string;
@@ -115,19 +116,9 @@ export const LoopingTypewriterText = ({
   );
 };
 
-type HeroSlide = { id: string; imageUrl: string; altText: string };
+type HeroSlide = { id: string; imageUrl: string; altText: string; content?: HeroSlideContent };
 
-export type HeroContentConfig = {
-  mainHeading?: string;
-  mainHeadingColor?: string;
-  rotatingWords?: string;
-  rotatingWordsColor?: string;
-  subHeading?: string;
-  subHeadingColor?: string;
-  paragraph?: string;
-  paragraphColor?: string;
-  showEligibilityForm?: boolean;
-  showHeroButtons?: boolean;
+export type HeroContentConfig = HeroSlideContent & {
   hideMobileContent?: boolean;
 };
 
@@ -157,32 +148,6 @@ export default function Hero({
 }) {
   const shouldReduceMotion = useReducedMotion();
 
-  const baseHeading =
-    heroContent?.mainHeading?.trim() || "Without Starting\nOver, Continue\nYour";
-  const mainHeadingColor = heroContent?.mainHeadingColor || '#002147';
-  const rawWords = heroContent?.rotatingWords?.trim() || 'B.Tech, UG, PG, Diploma';
-  const rotatingWordsColor = heroContent?.rotatingWordsColor || '#F9010D';
-  const tailWordsList = rawWords
-    .split(',')
-    .map((w) => w.trim())
-    .filter(Boolean);
-  const activeTailWords =
-    tailWordsList.length > 0 ? tailWordsList : ['B.Tech', 'UG', 'PG', 'Diploma'];
-
-  const loopSegments = activeTailWords.map((word) => [
-    { text: word, style: { color: rotatingWordsColor } },
-  ]);
-
-  const subHeading = heroContent?.subHeading || 'Academic Credit Transfer Guidance in Kerala';
-  const subHeadingColor = heroContent?.subHeadingColor || '#002147';
-  const paragraphText =
-    heroContent?.paragraph ||
-    'Transfer your eligible credits to UGC-approved, AICTE-recognized universities and resume your studies from an advanced semester — saving valuable time and effort.';
-  const paragraphColor = heroContent?.paragraphColor || '#4b5563';
-  const showEligibilityForm = heroContent?.showEligibilityForm !== false;
-  const showHeroButtons = heroContent?.showHeroButtons !== false;
-  const hideMobileContent = heroContent?.hideMobileContent === true;
-
   const resolvedDesktopSlides =
     desktopSlides.length > 0
       ? desktopSlides
@@ -195,6 +160,7 @@ export default function Hero({
 
   const [activeDesktopSlide, setActiveDesktopSlide] = useState(0);
   const [activeMobileSlide, setActiveMobileSlide] = useState(0);
+  const [isMobileViewport, setIsMobileViewport] = useState(false);
 
   // The first slide loads straight away; the remaining slides are preloaded
   // only once the page has finished loading, so they don't compete with it.
@@ -213,6 +179,62 @@ export default function Hero({
     resolvedDesktopSlides.length > 0 ? activeDesktopSlide % resolvedDesktopSlides.length : 0;
   const visibleMobileIndex =
     resolvedMobileSlides.length > 0 ? activeMobileSlide % resolvedMobileSlides.length : 0;
+  const activeSlide = isMobileViewport
+    ? resolvedMobileSlides[visibleMobileIndex]
+    : resolvedDesktopSlides[visibleDesktopIndex];
+  const hasCustomSlideContent = activeSlide?.content?.customContent === true;
+  const activeHeroContent: HeroContentConfig = hasCustomSlideContent
+    ? activeSlide?.content ?? {}
+    : {
+        ...heroContent,
+        ...(activeSlide?.content?.showEligibilityForm !== undefined
+          ? { showEligibilityForm: activeSlide.content.showEligibilityForm }
+          : {}),
+      };
+  const baseHeading =
+    activeHeroContent.mainHeading?.trim() ||
+    (hasCustomSlideContent ? '' : "Without Starting\nOver, Continue\nYour");
+  const mainHeadingColor = activeHeroContent.mainHeadingColor || '#002147';
+  const rawWords =
+    activeHeroContent.rotatingWords?.trim() ||
+    (hasCustomSlideContent ? '' : 'B.Tech, UG, PG, Diploma');
+  const rotatingWordsColor = activeHeroContent.rotatingWordsColor || '#F9010D';
+  const tailWordsList = rawWords
+    .split(',')
+    .map((w) => w.trim())
+    .filter(Boolean);
+  const activeTailWords =
+    tailWordsList.length > 0
+      ? tailWordsList
+      : hasCustomSlideContent
+        ? []
+        : ['B.Tech', 'UG', 'PG', 'Diploma'];
+
+  const loopSegments = activeTailWords.length > 0
+    ? activeTailWords.map((word) => [{ text: word, style: { color: rotatingWordsColor } }])
+    : [[]];
+
+  const subHeading =
+    activeHeroContent.subHeading || (hasCustomSlideContent ? '' : 'Academic Credit Transfer Guidance in Kerala');
+  const subHeadingColor = activeHeroContent.subHeadingColor || '#002147';
+  const paragraphText =
+    activeHeroContent.paragraph ||
+    (hasCustomSlideContent
+      ? ''
+      : 'Transfer your eligible credits to UGC-approved, AICTE-recognized universities and resume your studies from an advanced semester — saving valuable time and effort.');
+  const paragraphColor = activeHeroContent.paragraphColor || '#4b5563';
+  const showEligibilityForm = activeHeroContent.showEligibilityForm !== false;
+  const showHeroButtons =
+    activeHeroContent.showHeroButtons !== false;
+  const hideMobileContent = !hasCustomSlideContent && heroContent?.hideMobileContent === true;
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia('(max-width: 767px)');
+    const updateViewport = () => setIsMobileViewport(mediaQuery.matches);
+    updateViewport();
+    mediaQuery.addEventListener('change', updateViewport);
+    return () => mediaQuery.removeEventListener('change', updateViewport);
+  }, []);
 
   // Server-provided (src/app/page.tsx fetches these the same way it fetches
   // reviews/gallery/reels) so the current notifications are present in the
@@ -391,7 +413,7 @@ export default function Hero({
 
           {showContent && <>
           {/* Mobile-only: trust badge pinned at the very top-left, above the (independently shifted) content block */}
-          {!hideMobileContent && (
+          {!hideMobileContent && !hasCustomSlideContent && (
             <motion.div
               {...riseIn(0.05)}
               className="md:hidden self-start flex max-w-[calc(100%-4rem)] items-center gap-2 bg-white/95 px-3 py-2 rounded-xl"
@@ -405,51 +427,62 @@ export default function Hero({
           <div className={`${hideMobileContent ? 'hidden md:flex' : 'flex'} flex-col items-start justify-center text-left h-full ${showEligibilityForm ? 'md:flex-[1.3]' : 'md:flex-1 max-w-2xl'}`}>
 
             {/* Trust badge card — desktop/tablet, unchanged */}
-            <motion.div
-              {...riseIn(0.05)}
-              className="hidden md:flex items-center gap-2.5 bg-white px-4 py-2.5 rounded-2xl shadow-[0_10px_30px_-10px_rgba(23,42,83,0.25)] mb-6"
-            >
-              <ShieldCheck className="w-5 h-5 text-[#002147]" />
-              <span className="font-bold text-[#002147] text-sm">Academic Credit Transfer Guidance</span>
-            </motion.div>
+            {!hasCustomSlideContent && (
+              <motion.div
+                {...riseIn(0.05)}
+                className="hidden md:flex items-center gap-2.5 bg-white px-4 py-2.5 rounded-2xl shadow-[0_10px_30px_-10px_rgba(23,42,83,0.25)] mb-6"
+              >
+                <ShieldCheck className="w-5 h-5 text-[#002147]" />
+                <span className="font-bold text-[#002147] text-sm">Academic Credit Transfer Guidance</span>
+              </motion.div>
+            )}
 
-            <div
-              className="text-[2rem] min-[380px]:text-[2.25rem] sm:text-5xl xl:text-6xl font-extrabold leading-[1.08] tracking-tight mt-8 md:mt-3 mb-4 min-h-[118px] sm:min-h-[160px] md:h-[200px] xl:h-[220px] flex flex-col justify-end drop-shadow-sm md:drop-shadow-none"
-              style={{ color: mainHeadingColor }}
-            >
-              <div>
-                <LoopingTypewriterText
-                  speed={40}
-                  deleteSpeed={30}
-                  pause={2200}
-                  cursorColor={rotatingWordsColor}
-                  baseSegments={[
-                    {
-                      text: baseHeading.endsWith(' ')
-                        ? baseHeading
-                        : `${baseHeading} `,
-                    },
-                  ]}
-                  loopSegments={loopSegments}
-                />
+            {(baseHeading || activeTailWords.length > 0) && (
+              <div
+                className="text-[2rem] min-[380px]:text-[2.25rem] sm:text-5xl xl:text-6xl font-extrabold leading-[1.08] tracking-tight mt-8 md:mt-3 mb-4 min-h-[118px] sm:min-h-[160px] md:h-[200px] xl:h-[220px] flex flex-col justify-end drop-shadow-sm md:drop-shadow-none"
+                style={{ color: mainHeadingColor }}
+              >
+                <div>
+                  <LoopingTypewriterText
+                    key={activeSlide?.id ?? 'default'}
+                    speed={40}
+                    deleteSpeed={30}
+                    pause={2200}
+                    cursorColor={rotatingWordsColor}
+                    baseSegments={[
+                      {
+                        text: baseHeading
+                          ? baseHeading.endsWith(' ')
+                            ? baseHeading
+                            : `${baseHeading} `
+                          : '',
+                      },
+                    ]}
+                    loopSegments={loopSegments}
+                  />
+                </div>
               </div>
-            </div>
+            )}
 
-            <motion.p
-              {...riseIn(0.12)}
-              className="inline-flex rounded-full bg-white px-3 py-1.5 md:bg-transparent md:px-0 md:py-0 font-bold text-xs sm:text-sm md:text-base tracking-wide mb-3 md:mb-2"
-              style={{ color: subHeadingColor }}
-            >
-              {subHeading}
-            </motion.p>
+            {subHeading && (
+              <motion.p
+                {...riseIn(0.12)}
+                className="inline-flex rounded-full bg-white px-3 py-1.5 md:bg-transparent md:px-0 md:py-0 font-bold text-xs sm:text-sm md:text-base tracking-wide mb-3 md:mb-2"
+                style={{ color: subHeadingColor }}
+              >
+                {subHeading}
+              </motion.p>
+            )}
 
-            <motion.p
-              {...riseIn(0.15)}
-              className="text-sm sm:text-base leading-relaxed mb-5 max-w-md"
-              style={{ color: paragraphColor }}
-            >
-              {paragraphText}
-            </motion.p>
+            {paragraphText && (
+              <motion.p
+                {...riseIn(0.15)}
+                className="text-sm sm:text-base leading-relaxed mb-5 max-w-md"
+                style={{ color: paragraphColor }}
+              >
+                {paragraphText}
+              </motion.p>
+            )}
 
             {showHeroButtons && (
               <motion.div

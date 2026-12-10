@@ -17,6 +17,7 @@ import { PrismaClient } from '@prisma/client';
 import { aggregateRatingJsonLd, faqPageJsonLd, pageMetadata } from '@/lib/seo';
 import HomeFaqSection from '@/components/HomeFaqSection';
 import { toImageRoute } from '@/lib/dataUrlImage';
+import { parseHeroSlideContentMap, type HeroSlideContent } from '@/lib/heroContent';
 
 const globalForPrisma = globalThis as unknown as { prisma: PrismaClient };
 const prisma = globalForPrisma.prisma || new PrismaClient();
@@ -48,7 +49,7 @@ export default function Home() {
 }
 
 async function HomeContent() {
-  let heroSlides: { id: string; imageUrl: string; altText: string }[] = [];
+  let heroSlides: { id: string; imageUrl: string; altText: string; content?: HeroSlideContent }[] = [];
   let showHeroContent = true;
   try {
     const [slides, heroConfig] = await Promise.all([
@@ -64,9 +65,6 @@ async function HomeContent() {
   } catch (error) {
     console.error('Failed to fetch hero slides:', error);
   }
-
-  const desktopSlides = heroSlides.filter((s) => !s.altText?.startsWith('[MOBILE]'));
-  const mobileSlides = heroSlides.filter((s) => s.altText?.startsWith('[MOBILE]'));
 
   let heroContent = {
     mainHeading: 'Without Starting\nOver, Continue\nYour',
@@ -89,6 +87,11 @@ async function HomeContent() {
       filter: { _id: 'homepage-hero-content' },
     });
     const doc = contentRes?.cursor?.firstBatch?.[0];
+    const slideContent = parseHeroSlideContentMap(doc?.slideContent);
+    heroSlides = heroSlides.map((slide) => ({
+      ...slide,
+      content: slideContent[slide.id] ?? {},
+    }));
     if (doc) {
       heroContent = {
         mainHeading: typeof doc.mainHeading === 'string' && doc.mainHeading ? doc.mainHeading : 'Without Starting\nOver, Continue\nYour',
@@ -109,6 +112,9 @@ async function HomeContent() {
   } catch (error) {
     console.error('Failed to fetch hero content:', error);
   }
+
+  const desktopSlides = heroSlides.filter((s) => !s.altText?.startsWith('[MOBILE]'));
+  const mobileSlides = heroSlides.filter((s) => s.altText?.startsWith('[MOBILE]'));
 
   let reviews: any[] = [];
   try {

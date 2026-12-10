@@ -12,6 +12,7 @@ import {
   setHeroSlideStatus,
   updateHeroSlide,
 } from '@/app/admin/hero-carousel/actions';
+import type { HeroSlideContent } from '@/lib/heroContent';
 
 type HeroSlide = {
   id: string;
@@ -19,6 +20,7 @@ type HeroSlide = {
   altText: string;
   status: string;
   order: number;
+  content?: HeroSlideContent;
 };
 
 const isMobileSlide = (altText: string | null | undefined): boolean =>
@@ -85,6 +87,7 @@ export default function HeroCarouselManager({
   const [editingSlide, setEditingSlide] = useState<HeroSlide | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [sourceImage, setSourceImage] = useState('');
+  const [customContentEnabled, setCustomContentEnabled] = useState(true);
   const imageRef = useRef<HTMLImageElement | null>(null);
   const [crop, setCrop] = useState<Crop>();
   const [croppedAreaPixels, setCroppedAreaPixels] = useState<PixelCrop | null>(null);
@@ -118,6 +121,7 @@ export default function HeroCarouselManager({
     setIsCreateOpen(false);
     setEditingSlide(null);
     setSourceImage('');
+    setCustomContentEnabled(true);
     setCrop(undefined);
     setCroppedAreaPixels(null);
     setError('');
@@ -354,6 +358,7 @@ export default function HeroCarouselManager({
                       onClick={() => {
                         setEditingSlide(slide);
                         setSourceImage(slide.imageUrl);
+                        setCustomContentEnabled(slide.content?.customContent ?? false);
                         setCrop(undefined);
                         setCroppedAreaPixels(null);
                         setError('');
@@ -498,6 +503,108 @@ export default function HeroCarouselManager({
                   }
                   className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm text-[#002147] focus:border-[#F9010D] focus:outline-none"
                 />
+              </div>
+              <div className="space-y-3 rounded-xl border border-gray-200 p-4">
+                <label className="flex cursor-pointer items-start gap-3">
+                  <input
+                    type="checkbox"
+                    name="customContent"
+                    checked={customContentEnabled}
+                    onChange={(event) => setCustomContentEnabled(event.target.checked)}
+                    className="mt-0.5 size-4 accent-[#F9010D]"
+                  />
+                  <span>
+                    <span className="block text-sm font-semibold text-[#002147]">Customize content for this slide</span>
+                    <span className="mt-0.5 block text-xs text-gray-500">
+                      When enabled, only the content fields filled below are shown.
+                    </span>
+                  </span>
+                </label>
+                <fieldset disabled={!customContentEnabled} className="space-y-3 border-t border-gray-100 pt-3">
+                  <label className="block text-xs font-semibold text-gray-700">
+                    Main heading
+                    <textarea
+                      name="mainHeading"
+                      rows={2}
+                      defaultValue={editingSlide?.content?.mainHeading ?? ''}
+                      placeholder="Leave blank to hide this heading"
+                      className="mt-1 w-full rounded-lg border border-gray-200 px-3 py-2 text-sm font-normal text-[#002147] focus:border-[#F9010D] focus:outline-none"
+                    />
+                  </label>
+                  <div>
+                    <label className="block text-xs font-semibold text-gray-700">
+                      Rotating words (comma-separated)
+                      <input
+                        name="rotatingWords"
+                        type="text"
+                        defaultValue={editingSlide?.content?.rotatingWords ?? ''}
+                        placeholder="e.g. B.Tech, UG, PG"
+                        className="mt-1 w-full rounded-lg border border-gray-200 px-3 py-2 text-sm font-normal text-[#002147] focus:border-[#F9010D] focus:outline-none"
+                      />
+                    </label>
+                  </div>
+                  <label className="block text-xs font-semibold text-gray-700">
+                    Subheading
+                    <input
+                      name="subHeading"
+                      type="text"
+                      defaultValue={editingSlide?.content?.subHeading ?? ''}
+                      placeholder="Leave blank to hide this subheading"
+                      className="mt-1 w-full rounded-lg border border-gray-200 px-3 py-2 text-sm font-normal text-[#002147] focus:border-[#F9010D] focus:outline-none"
+                    />
+                  </label>
+                  <label className="block text-xs font-semibold text-gray-700">
+                    Description
+                    <textarea
+                      name="paragraph"
+                      rows={3}
+                      defaultValue={editingSlide?.content?.paragraph ?? ''}
+                      placeholder="Leave blank to hide this description"
+                      className="mt-1 w-full rounded-lg border border-gray-200 px-3 py-2 text-sm font-normal text-[#002147] focus:border-[#F9010D] focus:outline-none"
+                    />
+                  </label>
+                  {([
+                    ['mainHeadingColor', 'Heading'],
+                    ['rotatingWordsColor', 'Rotating words'],
+                    ['subHeadingColor', 'Subheading'],
+                    ['paragraphColor', 'Description'],
+                  ] as const).map(([field, label]) => (
+                    <label key={field} className="flex items-center gap-3 text-xs font-semibold text-gray-700">
+                      <input
+                        type="checkbox"
+                        name={`${field}Enabled`}
+                        defaultChecked={Boolean(editingSlide?.content?.[field])}
+                        className="size-4 accent-[#F9010D]"
+                      />
+                      <span>Custom {label.toLowerCase()} color</span>
+                      <input
+                        type="color"
+                        name={field}
+                        defaultValue={editingSlide?.content?.[field] ?? '#002147'}
+                        className="size-8 cursor-pointer rounded border border-gray-200 p-0.5"
+                        aria-label={`${label} color`}
+                      />
+                    </label>
+                  ))}
+                  <label className="flex cursor-pointer items-center gap-2 text-xs font-semibold text-gray-700">
+                    <input
+                      type="checkbox"
+                      name="showHeroButtons"
+                      defaultChecked={editingSlide?.content?.showHeroButtons ?? true}
+                      className="size-4 accent-[#F9010D]"
+                    />
+                    Show hero buttons on this slide
+                  </label>
+                </fieldset>
+                <label className="flex cursor-pointer items-center gap-2 border-t border-gray-100 pt-3 text-sm font-semibold text-[#002147]">
+                  <input
+                    type="checkbox"
+                    name="showEligibilityForm"
+                    defaultChecked={editingSlide?.content?.showEligibilityForm ?? true}
+                    className="size-4 accent-[#F9010D]"
+                  />
+                  Show eligibility form on this slide
+                </label>
               </div>
               {error && <p className="rounded-xl bg-red-50 px-4 py-3 text-sm font-medium text-red-700">{error}</p>}
               <button

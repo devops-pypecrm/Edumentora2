@@ -3,6 +3,7 @@
 import { PrismaClient } from '@prisma/client';
 import { revalidatePath } from 'next/cache';
 import { cookies } from 'next/headers';
+import { HERO_SLIDE_CONTENT_FIELDS, type HeroSlideContent } from '@/lib/heroContent';
 
 const globalForPrisma = globalThis as unknown as { prisma: PrismaClient };
 const prisma = globalForPrisma.prisma || new PrismaClient();
@@ -20,6 +21,44 @@ async function requireAdmin() {
 function refreshCarousel() {
   revalidatePath('/admin/hero-carousel');
   revalidatePath('/');
+}
+
+function getSlideContent(formData: FormData): HeroSlideContent {
+  const customContent = formData.get('customContent') === 'on';
+  const content: HeroSlideContent = {
+    customContent,
+    showEligibilityForm: formData.get('showEligibilityForm') === 'on',
+    showHeroButtons: formData.get('showHeroButtons') === 'on',
+  };
+
+  if (customContent) {
+    for (const field of HERO_SLIDE_CONTENT_FIELDS) {
+      if (field.endsWith('Color') && formData.get(`${field}Enabled`) !== 'on') continue;
+      const value = String(formData.get(field) || '').trim();
+      if (value) content[field] = value;
+    }
+  }
+
+  return content;
+}
+
+async function saveSlideContent(id: string, content: HeroSlideContent) {
+  const db = prisma as any;
+  await db.$runCommandRaw({
+    update: 'hero_section_content',
+    updates: [
+      {
+        q: { _id: 'homepage-hero-content' },
+        u: {
+          $set: {
+            [`slideContent.${id}`]: content,
+            updatedAt: { $date: new Date().toISOString() },
+          },
+        },
+        upsert: true,
+      },
+    ],
+  });
 }
 
 const isMobileSlide = (altText: string | null | undefined): boolean =>
@@ -47,7 +86,7 @@ export async function createHeroSlide(formData: FormData) {
 
   await prisma.heroSlide.create({
     data: { imageUrl, altText, status: 'SHOW', order: (lastSlide?.order ?? -1) + 1 },
-  });
+  }).then((slide) => saveSlideContent(slide.id, getSlideContent(formData)));
   refreshCarousel();
 }
 
@@ -79,6 +118,7 @@ export async function updateHeroSlide(id: string, formData: FormData) {
       ...(imageUrl.startsWith('data:image/') ? { imageUrl } : {}),
     },
   });
+  await saveSlideContent(id, getSlideContent(formData));
   refreshCarousel();
 }
 
