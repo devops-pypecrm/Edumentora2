@@ -51,6 +51,7 @@ export default function Home() {
 async function HomeContent() {
   let heroSlides: { id: string; imageUrl: string; altText: string; content?: HeroSlideContent }[] = [];
   let showHeroContent = true;
+  let slideChangeTime = 5;
   try {
     const [slides, heroConfig] = await Promise.all([
       prisma.heroSlide.findMany({
@@ -62,6 +63,9 @@ async function HomeContent() {
     ]);
     heroSlides = slides.map((s) => ({ ...s, imageUrl: toImageRoute(`/api/images/hero-slides/${s.id}`, s.imageUrl) }));
     showHeroContent = heroConfig?.showContent ?? true;
+    slideChangeTime = heroConfig?.slideChangeTime && heroConfig.slideChangeTime > 0
+      ? heroConfig.slideChangeTime
+      : 5;
   } catch (error) {
     console.error('Failed to fetch hero slides:', error);
   }
@@ -220,6 +224,7 @@ async function HomeContent() {
         mobileSlides={mobileSlides}
         slides={heroSlides}
         showContent={showHeroContent}
+        slideChangeTime={slideChangeTime}
         heroContent={heroContent}
       />
       <AboutInstituteSection />

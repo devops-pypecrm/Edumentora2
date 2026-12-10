@@ -138,6 +138,22 @@ export async function setHeroContentVisibility(showContent: boolean) {
   refreshCarousel();
 }
 
+export async function setHeroSlideChangeTime(formData: FormData) {
+  await requireAdmin();
+  const slideChangeTime = Number(formData.get('slideChangeTime'));
+  const maxSlideChangeTime = Math.floor(2_147_483_647 / 1000);
+  if (!Number.isSafeInteger(slideChangeTime) || slideChangeTime < 1 || slideChangeTime > maxSlideChangeTime) {
+    throw new Error(`Slide change time must be a whole number between 1 and ${maxSlideChangeTime} seconds.`);
+  }
+
+  await prisma.heroConfig.upsert({
+    where: { id: 'homepage-hero' },
+    update: { slideChangeTime },
+    create: { id: 'homepage-hero', slideChangeTime },
+  });
+  refreshCarousel();
+}
+
 export async function moveHeroSlide(id: string, direction: 'up' | 'down') {
   await requireAdmin();
   const current = await prisma.heroSlide.findUnique({ where: { id } });

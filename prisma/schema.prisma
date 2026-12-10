@@ -30,9 +30,10 @@ model HeroSlide {
 }
 
 model HeroConfig {
-  id          String   @id @map("_id")
-  showContent Boolean  @default(true)
-  updatedAt   DateTime @updatedAt
+  id              String   @id @map("_id")
+  showContent     Boolean  @default(true)
+  slideChangeTime Int?
+  updatedAt       DateTime @updatedAt
 
   @@map("hero_config")
 }

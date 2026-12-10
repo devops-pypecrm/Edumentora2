@@ -34,6 +34,9 @@ export default async function HeroCarouselAdminPage() {
           ...(slideContent[slide.id] ? { content: slideContent[slide.id] } : {}),
         }))}
         showHeroContent={heroConfig?.showContent ?? true}
+        initialSlideChangeTime={heroConfig?.slideChangeTime && heroConfig.slideChangeTime > 0
+          ? heroConfig.slideChangeTime
+          : 5}
       />
     </div>
   );

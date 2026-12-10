@@ -137,6 +137,7 @@ export default function Hero({
   desktopSlides = [],
   mobileSlides = [],
   showContent = true,
+  slideChangeTime = 5,
   heroContent,
 }: {
   notifications?: string[];
@@ -144,6 +145,7 @@ export default function Hero({
   desktopSlides?: HeroSlide[];
   mobileSlides?: HeroSlide[];
   showContent?: boolean;
+  slideChangeTime?: number;
   heroContent?: HeroContentConfig;
 }) {
   const shouldReduceMotion = useReducedMotion();
@@ -247,17 +249,17 @@ export default function Hero({
     if (resolvedDesktopSlides.length < 2 || shouldReduceMotion) return;
     const timer = window.setInterval(() => {
       setActiveDesktopSlide((current) => (current + 1) % resolvedDesktopSlides.length);
-    }, 5000);
+    }, slideChangeTime * 1000);
     return () => window.clearInterval(timer);
-  }, [resolvedDesktopSlides.length, shouldReduceMotion]);
+  }, [resolvedDesktopSlides.length, shouldReduceMotion, slideChangeTime]);
 
   useEffect(() => {
     if (resolvedMobileSlides.length < 2 || shouldReduceMotion) return;
     const timer = window.setInterval(() => {
       setActiveMobileSlide((current) => (current + 1) % resolvedMobileSlides.length);
-    }, 5000);
+    }, slideChangeTime * 1000);
     return () => window.clearInterval(timer);
-  }, [resolvedMobileSlides.length, shouldReduceMotion]);
+  }, [resolvedMobileSlides.length, shouldReduceMotion, slideChangeTime]);
 
   // Keep the gap between notifications at a true 5% of the marquee bar's own width.
   useEffect(() => {
