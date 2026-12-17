@@ -9,7 +9,6 @@ import {
   deleteHeroSlide,
   moveHeroSlide,
   setHeroContentVisibility,
-  setHeroSlideChangeTime,
   setHeroSlideStatus,
   updateHeroSlide,
 } from '@/app/admin/hero-carousel/actions';
@@ -21,6 +20,7 @@ type HeroSlide = {
   altText: string;
   status: string;
   order: number;
+  duration: number | null;
   content?: HeroSlideContent;
 };
 
@@ -189,38 +189,6 @@ export default function HeroCarouselManager({
           Show content
         </label>
       </div>
-
-      <form
-        action={setHeroSlideChangeTime}
-        className="flex flex-wrap items-end justify-between gap-4 rounded-2xl border border-gray-100 bg-white p-5 shadow-sm"
-      >
-        <div>
-          <label htmlFor="slideChangeTime" className="font-semibold text-[#002147]">
-            Slide change time (seconds)
-          </label>
-          <p className="mt-1 text-sm text-gray-500">Set how long each slide stays visible before changing.</p>
-        </div>
-        <div className="flex items-center gap-2">
-          <input
-            id="slideChangeTime"
-            name="slideChangeTime"
-            type="number"
-            min="1"
-            max="2147483"
-            step="1"
-            required
-            defaultValue={initialSlideChangeTime}
-            className="w-28 rounded-lg border border-gray-200 px-3 py-2 text-sm text-[#002147] focus:border-[#F9010D] focus:outline-none"
-          />
-          <button
-            type="submit"
-            disabled={isPending}
-            className="rounded-lg bg-[#002147] px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-[#002147]/90 disabled:opacity-50"
-          >
-            Save time
-          </button>
-        </div>
-      </form>
 
       {/* Category Tabs: Desktop Images vs Mobile Images */}
       <div className="flex items-center border-b border-gray-200">
@@ -536,6 +504,22 @@ export default function HeroCarouselManager({
                       ? 'e.g. Mobile hero banner for university admissions'
                       : 'e.g. Desktop hero banner for credit transfer programs'
                   }
+                  className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm text-[#002147] focus:border-[#F9010D] focus:outline-none"
+                />
+              </div>
+              <div>
+                <label htmlFor="slideDuration" className="block mb-1 text-xs font-semibold text-gray-700">
+                  Slide display time (seconds)
+                </label>
+                <input
+                  id="slideDuration"
+                  name="duration"
+                  type="number"
+                  min="1"
+                  max="2147483"
+                  step="1"
+                  required
+                  defaultValue={editingSlide?.duration ?? initialSlideChangeTime}
                   className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm text-[#002147] focus:border-[#F9010D] focus:outline-none"
                 />
               </div>

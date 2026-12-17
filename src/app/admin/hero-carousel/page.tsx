@@ -12,7 +12,7 @@ export default async function HeroCarouselAdminPage() {
   const [slides, heroConfig, contentResult] = await Promise.all([
     prisma.heroSlide.findMany({
       orderBy: [{ order: 'asc' }, { createdAt: 'asc' }],
-      select: { id: true, imageUrl: true, altText: true, status: true, order: true },
+      select: { id: true, imageUrl: true, altText: true, status: true, order: true, duration: true },
     }),
     prisma.heroConfig.findUnique({ where: { id: 'homepage-hero' } }),
     (prisma as any).$runCommandRaw({

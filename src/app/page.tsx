@@ -49,7 +49,7 @@ export default function Home() {
 }
 
 async function HomeContent() {
-  let heroSlides: { id: string; imageUrl: string; altText: string; content?: HeroSlideContent }[] = [];
+  let heroSlides: { id: string; imageUrl: string; altText: string; duration: number | null; content?: HeroSlideContent }[] = [];
   let showHeroContent = true;
   let slideChangeTime = 5;
   try {
@@ -57,7 +57,7 @@ async function HomeContent() {
       prisma.heroSlide.findMany({
         where: { status: 'SHOW' },
         orderBy: [{ order: 'asc' }, { createdAt: 'asc' }],
-        select: { id: true, imageUrl: true, altText: true },
+        select: { id: true, imageUrl: true, altText: true, duration: true },
       }),
       prisma.heroConfig.findUnique({ where: { id: 'homepage-hero' } }),
     ]);

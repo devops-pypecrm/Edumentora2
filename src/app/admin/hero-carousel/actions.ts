@@ -42,6 +42,15 @@ function getSlideContent(formData: FormData): HeroSlideContent {
   return content;
 }
 
+function getSlideDuration(formData: FormData): number {
+  const duration = Number(formData.get('duration'));
+  const maxDuration = Math.floor(2_147_483_647 / 1000);
+  if (!Number.isSafeInteger(duration) || duration < 1 || duration > maxDuration) {
+    throw new Error(`Slide display time must be a whole number between 1 and ${maxDuration} seconds.`);
+  }
+  return duration;
+}
+
 async function saveSlideContent(id: string, content: HeroSlideContent) {
   const db = prisma as any;
   await db.$runCommandRaw({
@@ -85,7 +94,13 @@ export async function createHeroSlide(formData: FormData) {
   });
 
   await prisma.heroSlide.create({
-    data: { imageUrl, altText, status: 'SHOW', order: (lastSlide?.order ?? -1) + 1 },
+    data: {
+      imageUrl,
+      altText,
+      status: 'SHOW',
+      order: (lastSlide?.order ?? -1) + 1,
+      duration: getSlideDuration(formData),
+    },
   }).then((slide) => saveSlideContent(slide.id, getSlideContent(formData)));
   refreshCarousel();
 }
@@ -102,6 +117,7 @@ export async function updateHeroSlide(id: string, formData: FormData) {
   const currentIsMobile = isMobileSlide(existing.altText);
   const targetIsMobile = category ? category === 'mobile' : currentIsMobile;
   const prefix = targetIsMobile ? '[MOBILE] ' : '[DESKTOP] ';
+  const duration = formData.has('duration') ? getSlideDuration(formData) : undefined;
 
   let altText: string | undefined = undefined;
   if (rawAlt) {
@@ -116,6 +132,7 @@ export async function updateHeroSlide(id: string, formData: FormData) {
     data: {
       ...(altText ? { altText } : {}),
       ...(imageUrl.startsWith('data:image/') ? { imageUrl } : {}),
+      ...(duration !== undefined ? { duration } : {}),
     },
   });
   await saveSlideContent(id, getSlideContent(formData));
@@ -134,22 +151,6 @@ export async function setHeroContentVisibility(showContent: boolean) {
     where: { id: 'homepage-hero' },
     update: { showContent },
     create: { id: 'homepage-hero', showContent },
-  });
-  refreshCarousel();
-}
-
-export async function setHeroSlideChangeTime(formData: FormData) {
-  await requireAdmin();
-  const slideChangeTime = Number(formData.get('slideChangeTime'));
-  const maxSlideChangeTime = Math.floor(2_147_483_647 / 1000);
-  if (!Number.isSafeInteger(slideChangeTime) || slideChangeTime < 1 || slideChangeTime > maxSlideChangeTime) {
-    throw new Error(`Slide change time must be a whole number between 1 and ${maxSlideChangeTime} seconds.`);
-  }
-
-  await prisma.heroConfig.upsert({
-    where: { id: 'homepage-hero' },
-    update: { slideChangeTime },
-    create: { id: 'homepage-hero', slideChangeTime },
   });
   refreshCarousel();
 }

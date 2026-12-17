@@ -116,7 +116,7 @@ export const LoopingTypewriterText = ({
   );
 };
 
-type HeroSlide = { id: string; imageUrl: string; altText: string; content?: HeroSlideContent };
+type HeroSlide = { id: string; imageUrl: string; altText: string; duration?: number | null; content?: HeroSlideContent };
 
 export type HeroContentConfig = HeroSlideContent & {
   hideMobileContent?: boolean;
@@ -181,6 +181,10 @@ export default function Hero({
     resolvedDesktopSlides.length > 0 ? activeDesktopSlide % resolvedDesktopSlides.length : 0;
   const visibleMobileIndex =
     resolvedMobileSlides.length > 0 ? activeMobileSlide % resolvedMobileSlides.length : 0;
+  const desktopSlideDuration =
+    resolvedDesktopSlides[visibleDesktopIndex]?.duration ?? slideChangeTime;
+  const mobileSlideDuration =
+    resolvedMobileSlides[visibleMobileIndex]?.duration ?? slideChangeTime;
   const activeSlide = isMobileViewport
     ? resolvedMobileSlides[visibleMobileIndex]
     : resolvedDesktopSlides[visibleDesktopIndex];
@@ -247,19 +251,19 @@ export default function Hero({
 
   useEffect(() => {
     if (resolvedDesktopSlides.length < 2 || shouldReduceMotion) return;
-    const timer = window.setInterval(() => {
+    const timer = window.setTimeout(() => {
       setActiveDesktopSlide((current) => (current + 1) % resolvedDesktopSlides.length);
-    }, slideChangeTime * 1000);
-    return () => window.clearInterval(timer);
-  }, [resolvedDesktopSlides.length, shouldReduceMotion, slideChangeTime]);
+    }, desktopSlideDuration * 1000);
+    return () => window.clearTimeout(timer);
+  }, [resolvedDesktopSlides.length, visibleDesktopIndex, desktopSlideDuration, shouldReduceMotion]);
 
   useEffect(() => {
     if (resolvedMobileSlides.length < 2 || shouldReduceMotion) return;
-    const timer = window.setInterval(() => {
+    const timer = window.setTimeout(() => {
       setActiveMobileSlide((current) => (current + 1) % resolvedMobileSlides.length);
-    }, slideChangeTime * 1000);
-    return () => window.clearInterval(timer);
-  }, [resolvedMobileSlides.length, shouldReduceMotion, slideChangeTime]);
+    }, mobileSlideDuration * 1000);
+    return () => window.clearTimeout(timer);
+  }, [resolvedMobileSlides.length, visibleMobileIndex, mobileSlideDuration, shouldReduceMotion]);
 
   // Keep the gap between notifications at a true 5% of the marquee bar's own width.
   useEffect(() => {
